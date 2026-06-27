@@ -531,7 +531,7 @@ mod app {
     }
 
     // Software tasks
-    #[sw_task(priority = 0x11, shared = [mail_buf_0, obx])]
+    #[sw_task(priority = 0x11, shared = [obx], read = [mail_buf_0])]
     struct Update0;
     impl RticSwTask for Update0 {
         type SpawnInput = ();
@@ -541,7 +541,7 @@ mod app {
         fn exec(&mut self, _p: ()) {
             sprintln!("[Update 0]");
 
-            let nperiod_us = self.shared().mail_buf_0.lock(|m| *m);
+            let nperiod_us = self.shared().mail_buf_0.read_lock(|m| *m);
             restart_timer_with_period(MotorIdx::M0, nperiod_us.micros());
             self.shared().obx.lock(|obx| {
                 obx.send(MbxAddr::TaskCtrl0Per as u32, nperiod_us);
@@ -555,7 +555,7 @@ mod app {
         }
     }
 
-    #[sw_task(priority = 0x11, shared = [mail_buf_1, obx])]
+    #[sw_task(priority = 0x11, shared = [obx], read = [mail_buf_1])]
     struct Update1;
     impl RticSwTask for Update1 {
         type SpawnInput = ();
@@ -566,7 +566,7 @@ mod app {
             sprintln!("[Update 1]");
 
             self.shared().obx.lock(|obx| {
-                let nperiod_us = self.shared().mail_buf_1.lock(|m| *m);
+                let nperiod_us = self.shared().mail_buf_1.read_lock(|m| *m);
                 restart_timer_with_period(MotorIdx::M1, nperiod_us.micros());
                 obx.send(MbxAddr::TaskCtrl1Per as u32, nperiod_us);
                 obx.send(MbxAddr::TaskCtrl1Dln as u32, nperiod_us);
@@ -578,7 +578,7 @@ mod app {
         }
     }
 
-    #[sw_task(priority = 0x11, shared = [mail_buf_2, obx])]
+    #[sw_task(priority = 0x11, shared = [obx], read = [mail_buf_2])]
     struct Update2;
     impl RticSwTask for Update2 {
         type SpawnInput = ();
@@ -590,7 +590,7 @@ mod app {
 
             // invalidate these if currently active
             self.shared().obx.lock(|obx| {
-                let nperiod_us: u32 = self.shared().mail_buf_2.lock(|m| *m);
+                let nperiod_us: u32 = self.shared().mail_buf_2.read_lock(|m| *m);
                 restart_timer_with_period(MotorIdx::M2, nperiod_us.micros());
                 obx.send(MbxAddr::TaskCtrl2Per as u32, nperiod_us);
                 obx.send(MbxAddr::TaskCtrl2Dln as u32, nperiod_us);
@@ -602,7 +602,7 @@ mod app {
         }
     }
 
-    #[sw_task(priority = 0x11, shared = [mail_buf_3, obx])]
+    #[sw_task(priority = 0x11, shared = [obx], read = [mail_buf_3])]
     struct Update3;
     impl RticSwTask for Update3 {
         type SpawnInput = ();
@@ -614,7 +614,7 @@ mod app {
 
             // invalidate these if currently active
             self.shared().obx.lock(|obx| {
-                let nperiod_us: u32 = self.shared().mail_buf_3.lock(|m| *m);
+                let nperiod_us: u32 = self.shared().mail_buf_3.read_lock(|m| *m);
                 restart_timer_with_period(MotorIdx::M3, nperiod_us.micros());
                 obx.send(MbxAddr::TaskCtrl3Per as u32, nperiod_us);
                 obx.send(MbxAddr::TaskCtrl3Dln as u32, nperiod_us);
