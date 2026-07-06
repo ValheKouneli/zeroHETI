@@ -626,7 +626,7 @@ mod app {
         }
     }
 
-    #[sw_task(priority = 0x10, shared = [ctrl_buf_0, obx])]
+    #[sw_task(priority = 0x10, shared = [obx], read = [ctrl_buf_0])]
     struct Report0;
     impl RticSwTask for Report0 {
         type SpawnInput = ();
@@ -637,7 +637,7 @@ mod app {
             sprintln!("[Report 0]");
 
             let time_now = MTimer::instance().into_oneshot().duration().to_micros();
-            let ctrl_buf = self.shared().ctrl_buf_0.lock(|buf| *buf);
+            let ctrl_buf = self.shared().ctrl_buf_0.read_lock(|buf| *buf);
             let rep_letter = ((time_now as u32) << 16) | ((0u8 as u32) << 8) | (ctrl_buf as u32);
             self.shared().obx.lock(|obx| {
                 obx.send(MbxAddr::Print as u32, rep_letter);
@@ -647,7 +647,7 @@ mod app {
         }
     }
 
-    #[sw_task(priority = 0x10, shared = [ctrl_buf_1, obx])]
+    #[sw_task(priority = 0x10, shared = [obx], read = [ctrl_buf_1])]
     struct Report1;
     impl RticSwTask for Report1 {
         type SpawnInput = ();
@@ -658,7 +658,7 @@ mod app {
             sprintln!("[Report 1]");
 
             let time_now = MTimer::instance().into_oneshot().duration().to_micros();
-            let ctrl_buf = self.shared().ctrl_buf_1.lock(|buf| *buf);
+            let ctrl_buf = self.shared().ctrl_buf_1.read_lock(|buf| *buf);
             let rep_letter = ((time_now as u32) << 16) | ((1u8 as u32) << 8) | (ctrl_buf as u32);
             self.shared().obx.lock(|obx| {
                 obx.send(MbxAddr::Print as u32, rep_letter);
@@ -667,7 +667,7 @@ mod app {
             });
         }
     }
-    #[sw_task(priority = 0x10, shared = [ctrl_buf_2, obx])]
+    #[sw_task(priority = 0x10, shared = [obx], read = [ctrl_buf_2])]
     struct Report2;
     impl RticSwTask for Report2 {
         type SpawnInput = ();
@@ -678,7 +678,7 @@ mod app {
             sprintln!("[Report 2]");
 
             let time_now = MTimer::instance().into_oneshot().duration().to_micros();
-            let ctrl_buf = self.shared().ctrl_buf_2.lock(|buf| *buf);
+            let ctrl_buf = self.shared().ctrl_buf_2.read_lock(|buf| *buf);
             let rep_letter = ((time_now as u32) << 16) | ((2u8 as u32) << 8) | (ctrl_buf as u32);
             self.shared().obx.lock(|obx| {
                 obx.send(MbxAddr::Print as u32, rep_letter);
@@ -687,7 +687,7 @@ mod app {
             });
         }
     }
-    #[sw_task(priority = 0x10, shared = [ctrl_buf_3, obx])]
+    #[sw_task(priority = 0x10, shared = [obx], read = [ctrl_buf_3])]
     struct Report3;
     impl RticSwTask for Report3 {
         type SpawnInput = ();
@@ -698,7 +698,7 @@ mod app {
             sprintln!("[Report 3]");
 
             let time_now = MTimer::instance().into_oneshot().duration().to_micros();
-            let ctrl_buf = self.shared().ctrl_buf_3.lock(|buf| *buf);
+            let ctrl_buf = self.shared().ctrl_buf_3.read_lock(|buf| *buf);
             let rep_letter = ((time_now as u32) << 16) | ((3u8 as u32) << 8) | (ctrl_buf as u32);
             self.shared().obx.lock(|obx| {
                 obx.send(MbxAddr::Print as u32, rep_letter);
